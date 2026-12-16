@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: football-mcp
+    runtime: docker
+    plan: free
+    autoDeploy: true

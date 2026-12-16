@@ -1,0 +1,17 @@
+[project]
+name = "football-mcp"
+version = "0.1.0"
+description = "MCP server that lets an AI 'watch' football via synced tracking + event data"
+requires-python = ">=3.10"
+dependencies = ["mcp>=1.2", "numpy", "pandas", "matplotlib"]
+
+[project.scripts]
+football-mcp = "football_mcp.server:main"
+football-mcp-download = "football_mcp.download:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["football_mcp"]
