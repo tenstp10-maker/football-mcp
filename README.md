@@ -15,6 +15,20 @@ questions a normal stats app can't, like:
 It ships with two full matches of **Metrica Sports' free sample data** (anonymised players, ~145k frames each),
 which are downloaded automatically the first time it runs.
 
+## Matchview 3D: the 3D replay viewer
+
+`viewer/` is a 3D replay app like the one in the tweet. It shows a virtual pitch built from the tracking data, with broadcast, tactical,
+follow-player and free cameras, an event log, a timeline with event ticks, and live ball-carry and speed callouts.
+You can load a match video from your device and sync it, and then the video drives the 3D world.
+
+```bash
+python -m football_mcp.export_clips     # rebuild viewer/clips.json (goals + a counterattack)
+cd viewer && python -m http.server 8080 # open http://localhost:8080
+```
+
+The 3D world needs **tracking data**. A video alone has no player coordinates. For other leagues, you'd need a tracking feed
+(for example from a licensed provider), or a computer-vision pipeline that pulls player positions out of video you have the rights to.
+
 ## Use it on your phone (host it online, free)
 
 1. **Deploy to Render.** Sign in at [render.com](https://render.com) with GitHub, then tap **New → Blueprint**,
